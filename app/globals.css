@@ -1,0 +1,95 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian-950: #080a0f;
+  --obsidian-900: #0d0f14;
+  --obsidian-800: #131620;
+  --obsidian-700: #1a1d26;
+  --obsidian-600: #22263a;
+  --violet-primary: #7b5cf0;
+  --violet-light: #a78bfa;
+  --amber-hot: #f59e0b;
+  --teal-signal: #2dd4bf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--obsidian-900);
+  color: #e2e8f0;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--obsidian-800);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--obsidian-600);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--violet-primary);
+}
+
+/* Glow ring for active agent */
+@keyframes glow-ring {
+  0%, 100% { box-shadow: 0 0 0 0 #7b5cf055, 0 0 12px 4px #7b5cf033; }
+  50%       { box-shadow: 0 0 0 6px #7b5cf000, 0 0 24px 8px #7b5cf044; }
+}
+
+.glow-ring {
+  animation: glow-ring 2.4s ease-in-out infinite;
+}
+
+/* Score badge gradient */
+.score-high   { background: linear-gradient(135deg, #7b5cf022, #7b5cf044); border: 1px solid #7b5cf066; color: #a78bfa; }
+.score-medium { background: linear-gradient(135deg, #f59e0b11, #f59e0b33); border: 1px solid #f59e0b55; color: #fbbf24; }
+.score-low    { background: linear-gradient(135deg, #ffffff08, #ffffff11); border: 1px solid #ffffff18; color: #94a3b8; }
+
+/* Funnel bars */
+.funnel-bar {
+  background: linear-gradient(90deg, var(--violet-primary), #a78bfa);
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Table row hover */
+.lead-row:hover td {
+  background-color: #ffffff06;
+}
+
+/* Stat card border glow on hover */
+.stat-card {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.stat-card:hover {
+  box-shadow: 0 0 32px 0 #7b5cf022, 0 1px 3px 0 #00000044, 0 0 0 1px #7b5cf044;
+}
+
+/* Agent pulse */
+@keyframes agent-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+.agent-active .dot { animation: agent-pulse 1.4s ease-in-out infinite; }
+
+/* Shimmer skeleton */
+.shimmer {
+  background: linear-gradient(90deg, #1a1d26 25%, #22263a 50%, #1a1d26 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
