@@ -1,3 +1,4 @@
+import AuthGate from "@/components/AuthGate";
 import Sidebar from "@/components/dashboard/Sidebar";
 import TopBar from "@/components/dashboard/TopBar";
 import StatCards from "@/components/dashboard/StatCards";
@@ -9,13 +10,14 @@ import FollowUps from "@/components/dashboard/FollowUps";
 
 export default function Dashboard() {
   return (
-    <div className="min-h-screen" style={{ background: "#0D0F14" }}>
-      <Sidebar />
-      <TopBar />
+    <AuthGate>
+      <div className="min-h-screen" style={{ background: "#0D0F14" }}>
+        <Sidebar />
+        <TopBar />
 
-      {/* Main content */}
-      <main className="pl-56 pt-14">
-        <div className="p-6 space-y-5 max-w-[1600px]">
+        {/* Main content */}
+        <main className="pl-56 pt-14">
+          <div className="p-6 space-y-5 max-w-[1600px]">
 
           {/* Page heading */}
           <div className="flex items-end justify-between">
@@ -64,5 +66,6 @@ export default function Dashboard() {
         </div>
       </main>
     </div>
+  </AuthGate>
   );
 }
